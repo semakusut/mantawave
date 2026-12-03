@@ -1,0 +1,316 @@
+@import "../node_modules/react-modal-video/css/modal-video.css";
+@import "../public/assets/css/vendors/aos.css";
+@import "../public/assets/css/vendors/bootstrap.min.css";
+@import "../public/assets/css/vendors/carouselTicker.css";
+@import "../public/assets/css/vendors/magnific-popup.css";
+@import "../public/assets/css/vendors/odometer.css";
+@import "../public/assets/css/vendors/swiper-bundle.min.css";
+@import "../public/assets/fonts/bootstrap-icons/bootstrap-icons.min.css";
+@import "../public/assets/css/main.css";
+
+/* Tema Putih & Biru Resmi Kementerian Kelautan dan Perikanan (KKP RI) */
+:root {
+  --tc-theme-primary: #005bac;
+  --tc-theme-primary-dark: #003b73;
+  --tc-theme-b_text: #475569;
+  --tc-theme-b_text2: #1e3a5f;
+  --tc-system-white: #0b2545;
+  --tc-system-black-1: #ffffff;
+  --tc-system-black-2: #f0f6fc;
+  --tc-linear-1: linear-gradient(90deg, rgba(0, 91, 172, 0.08) 0%, #005bac 100%);
+  --bs-primary: #005bac;
+  --bs-primary-rgb: 0, 91, 172;
+  --bs-body-bg: #ffffff;
+  --bs-body-color: #0b2545;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0b2545;
+}
+
+/* Navbar putih bersih dengan aksen biru KKP */
+header .navbar {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(0, 91, 172, 0.12);
+}
+
+header .navbar.navbar-stick {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 8px 24px rgba(0, 59, 115, 0.08);
+}
+
+header .navbar-nav {
+  background-color: #ffffff;
+  border-color: rgba(0, 91, 172, 0.35) !important;
+  gap: 10px !important;
+  padding: 10px 18px !important;
+}
+
+header .navbar-brand {
+  flex-shrink: 0;
+}
+
+header .navbar .nav-link,
+header .navbar .navbar-brand span {
+  color: #0b2545 !important;
+  white-space: nowrap !important;
+}
+
+header .navbar .navbar-nav .nav-item .nav-link {
+  padding: 0 0.5rem !important;
+}
+
+header .navbar .nav-link:hover,
+header .navbar .dropdown-item:hover {
+  color: #005bac !important;
+}
+
+header .dropdown-menu {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(0, 91, 172, 0.15) !important;
+  box-shadow: 0 12px 28px rgba(0, 59, 115, 0.12);
+}
+
+header .dropdown-menu .dropdown-item {
+  color: #0b2545 !important;
+}
+
+/* Garis gradien & border aksen biru KKP */
+.line-gradient {
+  background: linear-gradient(90deg, rgba(0, 91, 172, 0) 0%, #005bac 100%);
+}
+
+.line-gradient-reverse {
+  background: linear-gradient(90deg, #005bac 0%, rgba(0, 91, 172, 0) 100%);
+}
+
+.border-white {
+  border-color: rgba(0, 59, 115, 0.14) !important;
+}
+
+.bg-primary .border-dark {
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Teks & kartu di atas latar terang */
+.section-works-1 .card-work .card-work-content {
+  background-color: #ffffff;
+  border: 1px solid #d9e6f2;
+  border-top: 0;
+}
+
+.section-works-1 .card-work .card-work-content .card-review,
+.card-review {
+  background-color: #f0f6fc;
+}
+
+.section-services-2 .card-service-2,
+.card-service-2 {
+  border: 1px solid rgba(0, 91, 172, 0.14);
+}
+
+.section-about-1 .large-letter,
+.section-about-2 .large-letter {
+  color: rgba(0, 91, 172, 0.08) !important;
+}
+
+.stroke {
+  -webkit-text-stroke-color: #005bac;
+  background: #005bac;
+  -webkit-background-clip: text;
+  color: #ffffff;
+}
+
+/* Page header bernuansa biru laut KKP dengan teks putih */
+.page-header {
+  background: linear-gradient(135deg, #003b73 0%, #005bac 100%) !important;
+}
+
+.page-header h1,
+.page-header .text-white {
+  color: #ffffff !important;
+}
+
+.page-header .text-secondary {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.page-header .text-primary {
+  color: #93d5ff !important;
+}
+
+.page-header .bg-primary {
+  background-color: #93d5ff !important;
+}
+
+/* Hero 3 & Info 1 yang berlatar gambar gelap tetap kontras */
+.section-hero-3 h2,
+.section-hero-3 .btn.text-white,
+.section-info-1 h1,
+.section-info-1 .text-white,
+.section-hero-2 .card-hero-2 .brand p,
+.section-portfolio-2 .accordion-link h2,
+.section-team-1 .affiliation h2 {
+  color: #ffffff !important;
+}
+
+.section-info-1 .bg-overlay {
+  background: linear-gradient(90deg, rgba(0, 42, 84, 0.92) 0%, rgba(0, 59, 115, 0.72) 100%);
+}
+
+/* Sponsors & tombol di atas biru KKP */
+.section-sponsors-1 .bg-primary h3,
+.section-sponsors-1 .bg-primary p,
+.section-sponsors-1 .bg-primary a,
+.section-cta-1 .balloon p,
+.section-cta-1 .balloon .text-dark,
+.section-cta-1 .balloon .btn.text-dark {
+  color: #ffffff !important;
+}
+
+.section-sponsors-1 .bg-primary img {
+  filter: brightness(0) invert(1);
+}
+
+/* Pastikan elemen animasi WOW/scroll selalu tampil terbaca di semua viewport */
+.wow,
+.img-custom-anim-left,
+.img-custom-anim-right,
+.img-custom-anim-top {
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: none !important;
+}
+
+/* Google Maps tampil terang natural tanpa filter invert gelap bawaan template */
+.contact-map iframe {
+  filter: none !important;
+  height: 520px !important;
+}
+
+/* Form input & select untuk Booking Internal ASN KKP */
+.form-control {
+  background-color: #ffffff !important;
+  color: #0b2545 !important;
+  border: 1px solid #bfd4e8 !important;
+}
+
+/* Override khusus dropdown KKP agar hanya muncul 1 panah rapi tanpa konflik Bootstrap .form-select */
+.form-select-kkp {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 6L8 10.5L12.5 6' stroke='%23005BAC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-position: right 1rem center !important;
+  background-repeat: no-repeat !important;
+  background-size: 16px 16px !important;
+  padding: 16px 44px 16px 20px !important;
+  cursor: pointer;
+}
+
+/* Mencegah rule bawaan template `span.text-white { display: block }` memutus koma di dalam paragraf/heading */
+h1 span.text-white,
+h2 span.text-white,
+h3 span.text-white,
+h4 span.text-white,
+p span.text-white {
+  display: inline !important;
+}
+
+/* Tabel jadwal studio internal ASN KKP */
+.jadwal-table thead th {
+  background-color: #f0f6fc;
+  color: #003b73;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #d4e4f4;
+  padding: 14px 16px;
+}
+
+.jadwal-table tbody td {
+  padding: 16px;
+  border-bottom: 1px solid #e6eff8;
+  background-color: #ffffff;
+}
+
+.jadwal-table tbody tr.jadwal-row-booked td {
+  background-color: #f7fbff;
+}
+
+.jadwal-table tbody tr:hover td {
+  background-color: #edf5fd;
+}
+
+.form-control::placeholder {
+  color: #64748b !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #005bac !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 91, 172, 0.16) !important;
+}
+
+/* Footer utama biru tua KKP seperti portal kkp.go.id */
+footer .section-footer .bg-black-2 {
+  background-color: #003b73 !important;
+  color: #e2effa !important;
+}
+
+footer .section-footer .bg-black-2 span.text-white,
+footer .section-footer .bg-black-2 a,
+footer .section-footer .bg-black-2 p {
+  color: #e2effa !important;
+}
+
+footer .section-footer .bg-black-2 .text-primary {
+  color: #7cc9ff !important;
+}
+
+footer .section-footer .bg-black-2 .line-gradient {
+  background: linear-gradient(90deg, rgba(124, 201, 255, 0) 0%, #7cc9ff 100%);
+}
+
+footer .section-footer .bg-black-2 .social-icons {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+footer .section-footer .bg-black-2 .opacity-50 {
+  opacity: 0.82 !important;
+}
+
+/* Offcanvas & Mobile Menu putih bersih */
+.offCanvas__info.bg-black-2,
+.mobile-header-active {
+  background-color: #ffffff !important;
+  color: #0b2545 !important;
+  box-shadow: -8px 0 30px rgba(0, 59, 115, 0.12);
+}
+
+.offCanvas__info .offCanvas__logo span,
+.offCanvas__info h4,
+.offCanvas__info p,
+.mobile-header-active a {
+  color: #0b2545 !important;
+}
+
+.offCanvas__info .offCanvas__social-icon a {
+  color: #005bac !important;
+}
+
+/* Filter button di katalog studio */
+.filter-btn {
+  background-color: #f0f6fc;
+  color: #0b2545;
+  border: 1px solid #cbdbe9;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background-color: #005bac !important;
+  color: #ffffff !important;
+  border-color: #005bac !important;
+}
