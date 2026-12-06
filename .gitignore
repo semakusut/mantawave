@@ -132,3 +132,8 @@ dist
 # Template mentah & config lokal Vercel tidak di-commit ke repo
 Muzilla_v1.0.0_Unzip-First/
 .vercel
+
+.vercel
+.env*
+
+!.env.example

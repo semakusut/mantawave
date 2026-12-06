@@ -1,10 +1,4 @@
-@import "../node_modules/react-modal-video/css/modal-video.css";
-@import "../public/assets/css/vendors/aos.css";
 @import "../public/assets/css/vendors/bootstrap.min.css";
-@import "../public/assets/css/vendors/carouselTicker.css";
-@import "../public/assets/css/vendors/magnific-popup.css";
-@import "../public/assets/css/vendors/odometer.css";
-@import "../public/assets/css/vendors/swiper-bundle.min.css";
 @import "../public/assets/fonts/bootstrap-icons/bootstrap-icons.min.css";
 @import "../public/assets/css/main.css";
 
@@ -27,6 +21,51 @@
 body {
   background-color: #ffffff;
   color: #0b2545;
+}
+
+/* Font Poppins khusus body/UI, sementara seluruh heading dan brand tetap Orbitron */
+body,
+.font-body,
+p,
+span,
+a,
+button,
+input,
+select,
+textarea,
+label,
+li,
+td,
+th,
+.btn {
+  font-family: var(--poppins), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.btn {
+  --bs-btn-font-family: var(--poppins), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+h1 span,
+h2 span,
+h3 span,
+h4 span,
+h5 span,
+h6 span,
+.navbar-brand span,
+.kkp-timeline-year {
+  font-family: var(--orbitron), sans-serif;
 }
 
 /* Navbar putih bersih dengan aksen biru KKP */
@@ -61,19 +100,36 @@ header .navbar .navbar-nav .nav-item .nav-link {
   padding: 0 0.5rem !important;
 }
 
-header .navbar .nav-link:hover,
-header .navbar .dropdown-item:hover {
+header .navbar .nav-link:hover {
   color: #005bac !important;
 }
 
-header .dropdown-menu {
-  background-color: #ffffff !important;
-  border: 1px solid rgba(0, 91, 172, 0.15) !important;
-  box-shadow: 0 12px 28px rgba(0, 59, 115, 0.12);
+/* Ikon bulat Login Admin di navbar desktop */
+.kkp-admin-login-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #005bac;
+  color: #ffffff !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.12rem;
+  box-shadow: 0 4px 12px rgba(0, 91, 172, 0.22);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  flex-shrink: 0;
 }
 
-header .dropdown-menu .dropdown-item {
-  color: #0b2545 !important;
+.kkp-admin-login-icon:hover {
+  background-color: #003b73;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+.kkp-mobile-admin-link {
+  display: inline-flex !important;
+  align-items: center;
+  color: #005bac !important;
+  font-weight: 700 !important;
 }
 
 /* Garis gradien & border aksen biru KKP */
@@ -91,35 +147,6 @@ header .dropdown-menu .dropdown-item {
 
 .bg-primary .border-dark {
   border-color: rgba(255, 255, 255, 0.28) !important;
-}
-
-/* Teks & kartu di atas latar terang */
-.section-works-1 .card-work .card-work-content {
-  background-color: #ffffff;
-  border: 1px solid #d9e6f2;
-  border-top: 0;
-}
-
-.section-works-1 .card-work .card-work-content .card-review,
-.card-review {
-  background-color: #f0f6fc;
-}
-
-.section-services-2 .card-service-2,
-.card-service-2 {
-  border: 1px solid rgba(0, 91, 172, 0.14);
-}
-
-.section-about-1 .large-letter,
-.section-about-2 .large-letter {
-  color: rgba(0, 91, 172, 0.08) !important;
-}
-
-.stroke {
-  -webkit-text-stroke-color: #005bac;
-  background: #005bac;
-  -webkit-background-clip: text;
-  color: #ffffff;
 }
 
 /* Page header bernuansa biru laut KKP dengan teks putih */
@@ -144,49 +171,26 @@ header .dropdown-menu .dropdown-item {
   background-color: #93d5ff !important;
 }
 
-/* Hero 3 & Info 1 yang berlatar gambar gelap tetap kontras */
-.section-hero-3 h2,
-.section-hero-3 .btn.text-white,
-.section-info-1 h1,
-.section-info-1 .text-white,
-.section-hero-2 .card-hero-2 .brand p,
-.section-portfolio-2 .accordion-link h2,
-.section-team-1 .affiliation h2 {
-  color: #ffffff !important;
+.page-header .line-gradient {
+  background: linear-gradient(90deg, rgba(147, 213, 255, 0) 0%, #93d5ff 100%) !important;
 }
 
-.section-info-1 .bg-overlay {
-  background: linear-gradient(90deg, rgba(0, 42, 84, 0.92) 0%, rgba(0, 59, 115, 0.72) 100%);
+.page-header .line-gradient-reverse {
+  background: linear-gradient(90deg, #93d5ff 0%, rgba(147, 213, 255, 0) 100%) !important;
 }
 
-/* Sponsors & tombol di atas biru KKP */
-.section-sponsors-1 .bg-primary h3,
-.section-sponsors-1 .bg-primary p,
-.section-sponsors-1 .bg-primary a,
-.section-cta-1 .balloon p,
-.section-cta-1 .balloon .text-dark,
-.section-cta-1 .balloon .btn.text-dark {
-  color: #ffffff !important;
+/* Ruang atas-bawah proporsional dan rata tengah untuk banner semua halaman dalam */
+.page-header .kkp-page-header-inner {
+  padding-top: 76px !important;
+  padding-bottom: 68px !important;
+  text-align: center;
 }
 
-.section-sponsors-1 .bg-primary img {
-  filter: brightness(0) invert(1);
-}
-
-/* Pastikan elemen animasi WOW/scroll selalu tampil terbaca di semua viewport */
-.wow,
-.img-custom-anim-left,
-.img-custom-anim-right,
-.img-custom-anim-top {
-  opacity: 1 !important;
-  visibility: visible !important;
-  animation: none !important;
-}
-
-/* Google Maps tampil terang natural tanpa filter invert gelap bawaan template */
-.contact-map iframe {
-  filter: none !important;
-  height: 520px !important;
+@media (max-width: 767.98px) {
+  .page-header .kkp-page-header-inner {
+    padding-top: 56px !important;
+    padding-bottom: 48px !important;
+  }
 }
 
 /* Form input & select untuk Booking Internal ASN KKP */
@@ -205,7 +209,12 @@ header .dropdown-menu .dropdown-item {
   background-position: right 1rem center !important;
   background-repeat: no-repeat !important;
   background-size: 16px 16px !important;
-  padding: 16px 44px 16px 20px !important;
+  padding: 14px 40px 14px 18px !important;
+  height: 62px !important;
+  line-height: 1.4 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
   cursor: pointer;
 }
 
@@ -235,12 +244,816 @@ p span.text-white {
   background-color: #ffffff;
 }
 
-.jadwal-table tbody tr.jadwal-row-booked td {
-  background-color: #f7fbff;
-}
-
 .jadwal-table tbody tr:hover td {
   background-color: #edf5fd;
+}
+
+/* Beranda 1-layar desktop (no scrolling) + 4 kartu fasilitas & modal KKP */
+.home-viewport-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f6fc 100%);
+}
+
+.home-viewport-shell > header {
+  flex-shrink: 0;
+}
+
+.home-viewport-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 992px) {
+  .home-viewport-shell {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+.kkp-home-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 0 14px;
+}
+
+.kkp-facility-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 1199.98px) {
+  .kkp-facility-grid {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .kkp-facility-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kkp-facility-card {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .kkp-facility-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kkp-facility-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid #d4e4f4;
+  border-radius: 18px;
+  overflow: hidden;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  box-shadow: 0 6px 20px rgba(0, 59, 115, 0.06);
+}
+
+.kkp-facility-card:hover,
+.kkp-facility-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: #005bac;
+  box-shadow: 0 14px 32px rgba(0, 91, 172, 0.16);
+  outline: none;
+}
+
+.kkp-facility-media {
+  position: relative;
+  flex: 1 1 56%;
+  min-height: 160px;
+  overflow: hidden;
+  background-color: #003b73;
+}
+
+.kkp-facility-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.kkp-facility-card:hover .kkp-facility-media img {
+  transform: scale(1.05);
+}
+
+.kkp-facility-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 59, 115, 0.12) 0%, rgba(0, 59, 115, 0.55) 100%);
+  pointer-events: none;
+}
+
+.kkp-facility-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #003b73;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.kkp-facility-body {
+  flex: 0 0 auto;
+  padding: 16px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #ffffff;
+}
+
+.kkp-facility-title {
+  font-size: 1.05rem;
+  line-height: 1.25;
+  margin: 0;
+  color: #0b2545;
+}
+
+.kkp-facility-desc {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #475569;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.kkp-facility-foot {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid #e6eff8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #005bac;
+}
+
+.kkp-home-footer {
+  flex-shrink: 0;
+  border-top: 1px solid rgba(0, 91, 172, 0.14);
+  background: #003b73;
+  color: #e2effa;
+  font-size: 0.78rem;
+  padding: 10px 0;
+}
+
+/* Modal preview detail fasilitas KKP */
+.kkp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(0, 35, 71, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.kkp-modal-dialog {
+  width: 100%;
+  max-width: 680px;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 35, 71, 0.32);
+  border: 1px solid rgba(0, 91, 172, 0.2);
+}
+
+.kkp-modal-hero {
+  position: relative;
+  height: 240px;
+  background: #003b73;
+}
+
+.kkp-modal-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kkp-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.94);
+  color: #003b73;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.kkp-modal-close:hover {
+  background: #005bac;
+  color: #ffffff;
+}
+
+/* Animated Scrolling Timeline untuk halaman Tentang (Mantastudio, Gym, Billiard) */
+.kkp-timeline {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 0 24px;
+}
+
+.kkp-timeline-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  transform: translateX(-50%);
+  background: #dceaf7;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.kkp-timeline-progress {
+  width: 100%;
+  background: linear-gradient(180deg, #003b73 0%, #005bac 65%, #0ea5e9 100%);
+  border-radius: 999px;
+  transition: height 0.16s ease-out;
+}
+
+.kkp-timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 18px 48px 36px;
+  opacity: 0.22;
+  transform: translateY(34px) scale(0.98);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kkp-timeline-item.is-left {
+  left: 0;
+  padding-left: 0;
+  padding-right: 54px;
+}
+
+.kkp-timeline-item.is-right {
+  left: 50%;
+  padding-left: 54px;
+  padding-right: 0;
+}
+
+.kkp-timeline-item.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.kkp-timeline-node {
+  position: absolute;
+  top: 32px;
+  width: 64px;
+  height: 36px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #bfd4e8;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.kkp-timeline-item.is-left .kkp-timeline-node {
+  right: -32px;
+}
+
+.kkp-timeline-item.is-right .kkp-timeline-node {
+  left: -32px;
+}
+
+.kkp-timeline-node.is-reached {
+  background: #005bac;
+  border-color: #005bac;
+  color: #ffffff;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 6px rgba(0, 91, 172, 0.16);
+}
+
+.kkp-timeline-card {
+  background: #ffffff;
+  border: 1px solid #d4e4f4;
+  border-radius: 18px;
+  padding: 24px 26px;
+  box-shadow: 0 8px 24px rgba(0, 59, 115, 0.06);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kkp-timeline-item.is-visible .kkp-timeline-card:hover {
+  border-color: #005bac;
+  box-shadow: 0 14px 32px rgba(0, 91, 172, 0.12);
+}
+
+.kkp-timeline-phase {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #005bac;
+  background: #edf5fd;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.kkp-timeline-year-mobile {
+  display: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #003b73;
+}
+
+.kkp-timeline-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #1e3a5f;
+  background: #f0f6fc;
+  border: 1px solid #d9e8f6;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+@media (max-width: 991.98px) {
+  .kkp-timeline-track {
+    left: 22px;
+    transform: none;
+  }
+
+  .kkp-timeline-item,
+  .kkp-timeline-item.is-left,
+  .kkp-timeline-item.is-right {
+    width: 100%;
+    left: 0;
+    padding: 12px 0 24px 56px;
+  }
+
+  .kkp-timeline-item.is-left .kkp-timeline-node,
+  .kkp-timeline-item.is-right .kkp-timeline-node {
+    left: 6px;
+    right: auto;
+    width: 36px;
+    height: 36px;
+    font-size: 0.68rem;
+  }
+
+  .kkp-timeline-node span {
+    display: none;
+  }
+
+  .kkp-timeline-node::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .kkp-timeline-year-mobile {
+    display: inline-block;
+  }
+}
+
+/* Pill kategori pada tabel spesifikasi perangkat fasilitas */
+.specs-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #003b73;
+  background: #edf5fd;
+  border: 1px solid #d4e4f4;
+  padding: 5px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Toolbar Jadwal Responsif (Desktop & Mobile) */
+.kkp-jadwal-mode-group {
+  display: inline-flex;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #cbdbe9;
+}
+
+.kkp-jadwal-mode-group .btn {
+  border-radius: 0 !important;
+  border: 0 !important;
+  white-space: nowrap;
+}
+
+.kkp-jadwal-period-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.kkp-jadwal-period-title {
+  font-weight: 700;
+  color: #003b73;
+  text-align: center;
+  font-size: 0.92rem;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+.kkp-jadwal-today-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 991.98px) {
+  .kkp-jadwal-mode-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .kkp-jadwal-mode-group .btn {
+    font-size: 0.8rem;
+    padding: 10px 8px !important;
+  }
+
+  .kkp-jadwal-period-nav {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .kkp-jadwal-period-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.88rem;
+  }
+
+  .kkp-jadwal-today-btn {
+    width: 100%;
+  }
+
+  .kkp-week-col {
+    min-height: 0;
+  }
+
+  .kkp-empty-slot {
+    padding: 14px 8px;
+  }
+}
+
+/* Jadwal Mode Mingguan (Week View) */
+.kkp-week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 1199.98px) {
+  .kkp-week-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .kkp-week-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kkp-week-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  background: #ffffff;
+  border: 1px solid #d4e4f4;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 59, 115, 0.05);
+}
+
+.kkp-week-col.is-today {
+  border-color: #005bac;
+  box-shadow: 0 8px 24px rgba(0, 91, 172, 0.14);
+}
+
+.kkp-week-col-head {
+  padding: 12px 14px;
+  background: #f0f6fc;
+  border-bottom: 1px solid #d9e8f6;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.kkp-week-col.is-today .kkp-week-col-head {
+  background: linear-gradient(135deg, #003b73 0%, #005bac 100%);
+  border-bottom-color: transparent;
+}
+
+.kkp-week-col-body {
+  flex: 1;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kkp-week-col-foot {
+  padding: 10px;
+  border-top: 1px solid #eef4fa;
+  background: #fafcff;
+}
+
+.kkp-empty-slot {
+  margin: auto 0;
+  text-align: center;
+  padding: 20px 8px;
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+.kkp-booking-chip {
+  width: 100%;
+  text-align: left;
+  border: 1px solid #cce0f5;
+  border-left: 4px solid #005bac;
+  background: #f0f7ff;
+  border-radius: 10px;
+  padding: 9px 9px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.kkp-booking-chip.is-pending {
+  border-left-color: #0284c7;
+  background: #f0f9ff;
+}
+
+.kkp-booking-chip.is-recording {
+  border-color: #fecaca;
+  border-left: 4px solid #dc2626;
+  background: #fef2f2;
+}
+
+.kkp-booking-chip.is-recording:hover {
+  background: #fee2e2;
+  box-shadow: 0 6px 14px rgba(220, 38, 38, 0.16);
+}
+
+.kkp-booking-chip.is-recording .kkp-chip-time {
+  color: #991b1b;
+}
+
+.kkp-booking-chip.is-recording .kkp-chip-room {
+  color: #ffffff;
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+.kkp-booking-chip:hover {
+  transform: translateY(-2px);
+  background: #e1effe;
+  box-shadow: 0 6px 14px rgba(0, 91, 172, 0.14);
+}
+
+.kkp-chip-time {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #003b73;
+  display: block;
+}
+
+.kkp-chip-room {
+  display: inline-block;
+  max-width: 100%;
+  font-size: 0.61rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #005bac;
+  background: #ffffff;
+  border: 1px solid #cce0f5;
+  padding: 2px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kkp-chip-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0b2545;
+  line-height: 1.25;
+}
+
+.kkp-chip-unit {
+  font-size: 0.7rem;
+  color: #475569;
+  line-height: 1.3;
+  margin-top: 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Jadwal Mode Kalender 1 Bulan (Month View) */
+.kkp-month-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: #003b73;
+  color: #ffffff;
+}
+
+.kkp-month-weekday {
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kkp-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.kkp-month-cell {
+  min-height: 124px;
+  padding: 8px;
+  border-right: 1px solid #e4eef8;
+  border-bottom: 1px solid #e4eef8;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kkp-month-cell:nth-child(7n) {
+  border-right: 0;
+}
+
+.kkp-month-cell.is-outside {
+  background: #f8fbfe;
+  opacity: 0.6;
+}
+
+.kkp-month-cell.is-today {
+  background: #f0f7ff;
+  box-shadow: inset 0 0 0 2px #005bac;
+}
+
+.kkp-month-cell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kkp-month-day-num {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0b2545;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kkp-month-day-num.is-today {
+  background: #005bac;
+  color: #ffffff;
+}
+
+.kkp-month-add {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #005bac;
+  background: #edf5fd;
+  text-decoration: none;
+}
+
+.kkp-month-add:hover {
+  background: #005bac;
+  color: #ffffff;
+}
+
+.kkp-month-events {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kkp-month-pill {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: #005bac;
+  color: #ffffff;
+  font-size: 0.71rem;
+  line-height: 1.25;
+  padding: 4px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.kkp-month-pill.is-pending {
+  background: #0284c7;
+}
+
+.kkp-month-pill.is-recording {
+  background: #dc2626;
+}
+
+.kkp-month-pill.is-recording:hover {
+  background: #991b1b;
+}
+
+.kkp-month-pill:hover {
+  background: #003b73;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 767.98px) {
+  .kkp-month-weekday {
+    padding: 8px 2px;
+    font-size: 0.68rem;
+    letter-spacing: 0;
+  }
+  .kkp-month-cell {
+    min-height: 76px;
+    padding: 4px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .kkp-month-day-num {
+    width: 22px;
+    height: 22px;
+    font-size: 0.72rem;
+  }
+  .kkp-month-add {
+    width: 18px;
+    height: 18px;
+    font-size: 0.75rem;
+  }
+  .kkp-month-pill {
+    font-size: 0.6rem;
+    padding: 2px 4px;
+  }
 }
 
 .form-control::placeholder {
@@ -253,52 +1066,15 @@ p span.text-white {
   box-shadow: 0 0 0 0.2rem rgba(0, 91, 172, 0.16) !important;
 }
 
-/* Footer utama biru tua KKP seperti portal kkp.go.id */
-footer .section-footer .bg-black-2 {
-  background-color: #003b73 !important;
-  color: #e2effa !important;
-}
-
-footer .section-footer .bg-black-2 span.text-white,
-footer .section-footer .bg-black-2 a,
-footer .section-footer .bg-black-2 p {
-  color: #e2effa !important;
-}
-
-footer .section-footer .bg-black-2 .text-primary {
-  color: #7cc9ff !important;
-}
-
-footer .section-footer .bg-black-2 .line-gradient {
-  background: linear-gradient(90deg, rgba(124, 201, 255, 0) 0%, #7cc9ff 100%);
-}
-
-footer .section-footer .bg-black-2 .social-icons {
-  color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.25) !important;
-}
-
-footer .section-footer .bg-black-2 .opacity-50 {
-  opacity: 0.82 !important;
-}
-
-/* Offcanvas & Mobile Menu putih bersih */
-.offCanvas__info.bg-black-2,
+/* Mobile Menu putih bersih */
 .mobile-header-active {
   background-color: #ffffff !important;
   color: #0b2545 !important;
   box-shadow: -8px 0 30px rgba(0, 59, 115, 0.12);
 }
 
-.offCanvas__info .offCanvas__logo span,
-.offCanvas__info h4,
-.offCanvas__info p,
 .mobile-header-active a {
   color: #0b2545 !important;
-}
-
-.offCanvas__info .offCanvas__social-icon a {
-  color: #005bac !important;
 }
 
 /* Filter button di katalog studio */
@@ -313,4 +1089,786 @@ footer .section-footer .bg-black-2 .opacity-50 {
   background-color: #005bac !important;
   color: #ffffff !important;
   border-color: #005bac !important;
+}
+
+/* Pilihan fasilitas, tata tertib, & upload ID card di form Booking ASN */
+.kkp-booking-fac-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.kkp-booking-fac-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #cbdbe9;
+  background-color: #ffffff;
+  color: #0b2545;
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.kkp-booking-fac-btn:hover {
+  border-color: #005bac;
+  background-color: #f4f9ff;
+}
+
+.kkp-booking-fac-btn.is-active {
+  border-color: #005bac;
+  background-color: #005bac;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 91, 172, 0.2);
+}
+
+.kkp-booking-fac-btn .fac-sub {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.kkp-booking-fac-btn.is-active .fac-sub {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.kkp-booking-fac-btn:disabled,
+.kkp-booking-fac-btn.is-disabled {
+  background-color: #f1f5f9;
+  border-color: #dbe4ee;
+  color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.72;
+  box-shadow: none;
+}
+
+.kkp-booking-fac-btn:disabled:hover,
+.kkp-booking-fac-btn.is-disabled:hover {
+  background-color: #f1f5f9;
+  border-color: #dbe4ee;
+}
+
+.kkp-booking-fac-btn:disabled .fac-sub,
+.kkp-booking-fac-btn.is-disabled .fac-sub {
+  color: #94a3b8;
+}
+
+.kkp-booking-textarea {
+  min-height: 108px !important;
+}
+
+.kkp-rules-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 91, 172, 0.22);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.kkp-rules-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #334155;
+}
+
+.kkp-rules-list li {
+  margin-bottom: 6px;
+}
+
+.kkp-rules-list li:last-child {
+  margin-bottom: 0;
+}
+
+.kkp-upload-box {
+  border: 1.5px dashed rgba(0, 91, 172, 0.4);
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.kkp-upload-box:hover {
+  border-color: #005bac;
+  background-color: #f8fbff;
+}
+
+.kkp-id-preview-img {
+  width: 112px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 91, 172, 0.25);
+  flex-shrink: 0;
+}
+
+/* Pilihan Jenis Sesi Mantastudio: Latihan (Biru) vs Recording & Mixing (Merah) */
+.kkp-session-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.kkp-session-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #cbdbe9;
+  background-color: #ffffff;
+  color: #0b2545;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kkp-session-label {
+  font-family: var(--orbitron), sans-serif !important;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.kkp-session-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.kkp-session-dot.dot-blue {
+  background-color: #005bac;
+}
+
+.kkp-session-dot.dot-red {
+  background-color: #dc2626;
+}
+
+.kkp-session-btn.is-latihan.is-active {
+  border-color: #005bac;
+  background-color: #edf5fd;
+  color: #003b73;
+  box-shadow: 0 4px 12px rgba(0, 91, 172, 0.14);
+}
+
+.kkp-session-btn.is-recording.is-active {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+  color: #991b1b;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.14);
+}
+
+.kkp-session-btn.is-recording:hover {
+  border-color: #dc2626;
+}
+
+@media (max-width: 767.98px) {
+  .kkp-booking-fac-grid,
+  .kkp-session-type-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Modal & tabel Tata Tertib Resmi Penggunaan Studio Musik */
+.kkp-rules-modal-dialog {
+  max-width: 840px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.kkp-rules-modal-body {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.kkp-rules-table thead th {
+  background-color: #f0f6fc;
+  color: #003b73;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 9px 12px;
+  border-bottom: 1px solid #d4e4f4;
+}
+
+.kkp-rules-table tbody td {
+  font-size: 0.8rem;
+  color: #334155;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e6eff8;
+}
+
+/* ======================== ADMIN PANEL & BENTO DASHBOARD ======================== */
+.kkp-admin-shell {
+  min-height: 100dvh;
+  display: flex;
+  background-color: #f3f7fc;
+}
+
+.kkp-admin-sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-right: 1px solid rgba(0, 91, 172, 0.12);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+}
+
+.kkp-admin-brand {
+  padding: 4px 8px 18px;
+  border-bottom: 1px solid #e6eff8;
+  margin-bottom: 16px;
+}
+
+.kkp-admin-brand-title {
+  font-family: var(--orbitron), sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0b2545;
+  line-height: 1.1;
+}
+
+.kkp-admin-brand-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #005bac;
+}
+
+.kkp-admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.kkp-admin-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 0;
+  background: transparent;
+  color: #334155;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.kkp-admin-nav-btn:hover {
+  background-color: #f0f6fc;
+  color: #005bac;
+}
+
+.kkp-admin-nav-btn.is-active {
+  background-color: #005bac;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 91, 172, 0.22);
+}
+
+.kkp-admin-nav-badge {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.kkp-admin-nav-badge.is-muted {
+  background: #e2ecf7;
+  color: #003b73;
+}
+
+.kkp-admin-nav-btn.is-active .kkp-admin-nav-badge.is-muted {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.kkp-admin-side-foot {
+  padding-top: 14px;
+  border-top: 1px solid #e6eff8;
+}
+
+.kkp-admin-helpdesk-box {
+  background: #f0f6fc;
+  border: 1px solid #d4e4f4;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.kkp-admin-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.kkp-admin-topbar {
+  background: #ffffff;
+  border-bottom: 1px solid rgba(0, 91, 172, 0.1);
+  padding: 16px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kkp-admin-content {
+  padding: 24px 28px 36px;
+}
+
+/* 12-Column Asymmetric Bento Grid */
+.kkp-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.kkp-span-2 { grid-column: span 2; }
+.kkp-span-3 { grid-column: span 3; }
+.kkp-span-5 { grid-column: span 5; }
+.kkp-span-6 { grid-column: span 6; }
+.kkp-span-7 { grid-column: span 7; }
+
+.kkp-bento-card {
+  background: #ffffff;
+  border: 1px solid #dce8f5;
+  border-radius: 20px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 18px rgba(0, 59, 115, 0.04);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.kkp-bento-hero {
+  background: linear-gradient(135deg, #003b73 0%, #005bac 65%, #0284c7 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(0, 59, 115, 0.18);
+}
+
+.kkp-bento-pending {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  border-color: #bfd7f2;
+}
+
+.kkp-bento-eyebrow {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #005bac;
+}
+
+.kkp-bento-eyebrow.is-light {
+  color: #bae6fd;
+}
+
+.kkp-bento-kpi {
+  font-family: var(--orbitron), sans-serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #0b2545;
+  line-height: 1.15;
+  margin: 6px 0 4px;
+}
+
+.kkp-bento-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+}
+
+.kkp-bento-icon.is-amber { background: #fef3c7; color: #b45309; }
+.kkp-bento-icon.is-blue { background: #e0f2fe; color: #005bac; }
+.kkp-bento-icon.is-teal { background: #ccfbf1; color: #0f766e; }
+
+.kkp-bento-pill-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.kkp-bento-pill-live .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+}
+
+.kkp-bento-slot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.kkp-bento-queue-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #f8fbff;
+  border: 1px solid #e2eef9;
+}
+
+.kkp-status-pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.kkp-status-pill.is-ok { background: #dcfce7; color: #166534; }
+.kkp-status-pill.is-wait { background: #fef3c7; color: #92400e; }
+.kkp-status-pill.is-no { background: #fee2e2; color: #991b1b; }
+
+.kkp-mini-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+
+.kkp-mini-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.kkp-mini-bar-track {
+  width: 100%;
+  max-width: 30px;
+  height: 64px;
+  border-radius: 8px;
+  background: #eef4fa;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.kkp-mini-bar-seg.is-blue { background: #005bac; }
+.kkp-mini-bar-seg.is-red { background: #dc2626; }
+
+.kkp-mini-bar-lbl {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.kkp-mini-bar-lbl.is-today {
+  color: #005bac;
+  font-weight: 700;
+}
+
+.kkp-unit-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #eaf2fb;
+  overflow: hidden;
+}
+
+.kkp-unit-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #003b73 0%, #005bac 100%);
+}
+
+.kkp-mod-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.kkp-mod-chip.is-on { background: #dcfce7; color: #166534; }
+.kkp-mod-chip.is-off { background: #f1f5f9; color: #64748b; }
+
+.kkp-admin-input {
+  min-height: 44px !important;
+  padding: 9px 14px !important;
+  font-size: 0.88rem !important;
+  border-radius: 10px !important;
+}
+
+.kkp-admin-input.form-select-kkp {
+  height: 44px !important;
+  padding: 8px 36px 8px 14px !important;
+}
+
+.kkp-admin-textarea {
+  min-height: 80px !important;
+  padding: 10px 14px !important;
+  font-size: 0.88rem !important;
+  border-radius: 10px !important;
+}
+
+/* Cegah badge teks panjang memicu horizontal overflow di layar HP */
+@media (max-width: 767.98px) {
+  .badge {
+    white-space: normal !important;
+    text-align: left;
+    max-width: 100%;
+    line-height: 1.35;
+  }
+}
+
+/* Override tombol aksi admin agar tidak ditimpa aturan .btn transparan dari main.css */
+.kkp-admin-shell .btn-success {
+  background-color: #16a34a !important;
+  border: 1px solid #16a34a !important;
+  color: #ffffff !important;
+}
+
+.kkp-admin-shell .btn-success:hover {
+  background-color: #15803d !important;
+  border-color: #15803d !important;
+}
+
+.kkp-admin-shell .btn-danger {
+  background-color: #dc2626 !important;
+  border: 1px solid #dc2626 !important;
+  color: #ffffff !important;
+}
+
+.kkp-admin-shell .btn-outline-danger {
+  background-color: #ffffff !important;
+  border: 1px solid #f87171 !important;
+  color: #dc2626 !important;
+}
+
+.kkp-admin-shell .btn-outline-danger:hover {
+  background-color: #dc2626 !important;
+  border-color: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+.kkp-admin-shell .btn-outline-secondary {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #475569 !important;
+}
+
+.kkp-admin-shell .btn-outline-secondary:hover {
+  background-color: #f1f5f9 !important;
+  color: #0b2545 !important;
+}
+
+.kkp-admin-shell .btn-light {
+  background-color: #ffffff !important;
+  border: 1px solid #d4e4f4 !important;
+  color: #0b2545 !important;
+}
+
+.kkp-admin-shell .btn-light:hover {
+  background-color: #f0f6fc !important;
+  border-color: #005bac !important;
+}
+
+@media (max-width: 1199.98px) {
+  .kkp-span-2,
+  .kkp-span-3,
+  .kkp-span-5,
+  .kkp-span-6,
+  .kkp-span-7 {
+    grid-column: span 6;
+  }
+  .kkp-bento-hero {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .kkp-admin-shell {
+    flex-direction: column;
+  }
+  .kkp-admin-sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    border-right: 0;
+    border-bottom: 1px solid rgba(0, 91, 172, 0.12);
+  }
+  .kkp-admin-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .kkp-admin-nav-btn {
+    width: auto;
+  }
+  .kkp-admin-side-foot {
+    display: none;
+  }
+  .kkp-span-2,
+  .kkp-span-3,
+  .kkp-span-5,
+  .kkp-span-6,
+  .kkp-span-7 {
+    grid-column: span 12;
+  }
+}
+
+
+/* ======================== ADMIN AUTH (LOGIN & MFA TOTP) ======================== */
+.kkp-auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: linear-gradient(155deg, #f4f8fc 0%, #e6f0fa 55%, #d6e7f7 100%);
+}
+
+.kkp-auth-card {
+  width: 100%;
+  max-width: 390px;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 91, 172, 0.14);
+  border-radius: 16px;
+  padding: 28px 26px;
+  box-shadow: 0 18px 42px rgba(0, 59, 115, 0.08);
+}
+
+.kkp-auth-title {
+  font-family: var(--font-heading, "Orbitron", sans-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0b2545;
+  margin-bottom: 4px;
+}
+
+.kkp-auth-card .form-label {
+  font-size: 0.82rem;
+  color: #1e3a5f;
+  margin-bottom: 5px;
+}
+
+.kkp-auth-card .form-control {
+  background-color: #f8fbfe !important;
+  border: 1px solid #cbd9e8 !important;
+  color: #0b2545 !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 8px 13px !important;
+  font-size: 0.9rem !important;
+  line-height: 1.4 !important;
+  border-radius: 10px !important;
+}
+
+.kkp-auth-card .form-control:focus {
+  background-color: #ffffff !important;
+  border-color: #005bac !important;
+  box-shadow: 0 0 0 3px rgba(0, 91, 172, 0.12) !important;
+}
+
+.kkp-password-wrap {
+  position: relative;
+}
+
+.kkp-password-wrap .form-control {
+  padding-right: 42px !important;
+}
+
+.kkp-password-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #5b7694;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.kkp-password-toggle:hover {
+  background-color: rgba(0, 91, 172, 0.08);
+  color: #005bac;
+}
+
+.kkp-auth-card .btn-primary {
+  height: 42px;
+  padding: 0 16px !important;
+  border-radius: 10px !important;
+  font-size: 0.9rem !important;
+  font-weight: 600;
+}
+
+.kkp-otp-input {
+  height: 48px !important;
+  min-height: 48px !important;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.35rem !important;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  padding-left: 1.1em !important;
+}
+
+
+/* Rapatkan jarak hero dan jadwal pada layar mobile agar tidak ada ruang kosong lebar */
+@media (max-width: 767.98px) {
+  .kkp-jadwal-header .kkp-page-header-inner {
+    padding-top: 28px !important;
+    padding-bottom: 24px !important;
+  }
+  .kkp-jadwal-header h1 {
+    margin-bottom: 10px !important;
+  }
+  .kkp-jadwal-header p {
+    margin-bottom: 12px !important;
+  }
+  .kkp-jadwal-section {
+    padding-top: 16px !important;
+    padding-bottom: 48px !important;
+  }
 }
