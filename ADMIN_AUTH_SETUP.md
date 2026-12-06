@@ -54,12 +54,23 @@ node scripts/provision-admin.mjs
 4. Bersihkan variabel sensitif dari shell setelah selesai:
    `Remove-Item Env:SUPABASE_SECRET_KEY, Env:ADMIN_PASSWORD`
 
-### Menambah Admin ke-2, ke-3, dan Seterusnya
+### Menambah Admin ke-2, ke-3, dan Seterusnya (Klaim QR Mandiri Sekali Pakai)
 
-Prosedurnya sama persis: jalankan ulang `node scripts/provision-admin.mjs` untuk setiap orang dengan `ADMIN_EMAIL`, `ADMIN_PASSWORD` (unik per admin, minimal 16 karakter), dan `ADMIN_LABEL` yang berbeda.
+Ada dua cara menambah admin baru:
 
-- Setiap admin wajib scan QR ke **Google Authenticator di HP masing-masing** (jangan berbagi 1 akun/QR agar jejak audit jelas dan pencabutan hak bisa dilakukan per individu).
-- Jika sebelumnya kamu sudah mematikan **TOTP Enrollment API** di Supabase Dashboard, aktifkan sementara saat menjalankan script provisioning untuk admin baru, lalu matikan kembali setelah selesai.
+**Cara 1 — Admin baru klaim QR sendiri di HP masing-masing (paling praktis untuk tim beda lokasi):**
+1. Pastikan di Supabase Dashboard (`Authentication → Multi-Factor Authentication`), **TOTP Enrollment API** dan **TOTP Challenge & Verification** dalam keadaan **AKTIF**. *(Keamanan akun admin lain tetap terjaga: Supabase memblokir AAL1 meng-enroll faktor ke-2 pada akun yang sudah verified).*
+2. Buat user baru di Supabase Dashboard (`Authentication → Users → Add user → Create new user`, centang `Auto Confirm User`) dengan password acak kuat minimal **16 karakter**.
+3. Aktifkan allowlist dengan izin klaim QR sekali pakai di Supabase SQL Editor:
+   ```sql
+   insert into public.admin_access (user_id, active, allow_mfa_setup, label)
+   values ('<UUID_ADMIN_BARU>', true, true, 'Admin 2 Biro Umum')
+   on conflict (user_id) do update set active = true, allow_mfa_setup = true;
+   ```
+4. Kirim email + password awal ke admin baru lewat jalur privat. Saat ia login pertama kali di `/admin/login`, ia akan diarahkan ke `/admin/verify` yang otomatis menampilkan **QR Code Google Authenticator** (dashboard tetap terkunci sampai selesai). Begitu ia scan QR dan memasukkan 6 digit kode pertama, `allow_mfa_setup` otomatis dikunci kembali ke `false` dan login berikutnya hanya meminta 6 digit kode OTP tanpa QR lagi.
+
+**Cara 2 — Provisioning langsung di laptop owner:**
+Jalankan `node scripts/provision-admin.mjs` dengan `ADMIN_EMAIL`, `ADMIN_PASSWORD`, dan `ADMIN_LABEL` unik per orang. Jangan pernah berbagi 1 akun/QR untuk beberapa admin.
 
 ## 4. Vercel WAF Rate Limiting
 

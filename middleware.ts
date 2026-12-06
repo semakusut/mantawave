@@ -36,6 +36,8 @@ function clearAdminAuthCookies(request: NextRequest, response: NextResponse) {
 	}
 }
 
+// Middleware hanya untuk refresh sesi & routing cepat berbasis JWKS lokal (~1ms);
+// validasi live admin_access, user aktif, dan MFA penuh dijalankan di DAL requireAdmin() & RLS.
 export async function middleware(request: NextRequest) {
 	const pathname = request.nextUrl.pathname
 	const isLoginPage = pathname === '/admin/login'
@@ -45,11 +47,8 @@ export async function middleware(request: NextRequest) {
 	const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY?.trim()
 
 	if (!url || !publishableKey) {
-		if (isLoginPage) {
-			return applySecurityHeaders(NextResponse.next({ request }))
-		}
-		const redirectRes = NextResponse.redirect(new URL('/admin/login', request.url))
-		return applySecurityHeaders(redirectRes)
+		if (isLoginPage) return applySecurityHeaders(NextResponse.next({ request }))
+		return applySecurityHeaders(NextResponse.redirect(new URL('/admin/login', request.url)))
 	}
 
 	let supabaseResponse = NextResponse.next({ request })
@@ -100,70 +99,25 @@ export async function middleware(request: NextRequest) {
 		const claims = claimsData?.claims as { sub?: string; aal?: string } | undefined
 
 		if (claimsError || !claims?.sub) {
-			if (isLoginPage) {
-				return applySecurityHeaders(supabaseResponse)
-			}
-			return redirectWithCookies('/admin/login', false)
+			if (isLoginPage) return applySecurityHeaders(supabaseResponse)
+			return redirectWithCookies('/admin/login', Boolean(claimsError))
 		}
 
-		const { data: userData, error: userError } = await supabase.auth.getUser()
-		if (userError || !userData?.user || userData.user.id !== claims.sub) {
-			if (isLoginPage) {
-				clearAdminAuthCookies(request, supabaseResponse)
-				return applySecurityHeaders(supabaseResponse)
-			}
-			return redirectWithCookies('/admin/login', true)
-		}
-
-		const { data: membership, error: memberErr } = await supabase
-			.from('admin_access')
-			.select('active')
-			.eq('user_id', userData.user.id)
-			.maybeSingle()
-
-		if (memberErr || !membership?.active) {
-			await supabase.auth.signOut({ scope: 'local' }).catch(() => {})
-			if (isLoginPage) {
-				clearAdminAuthCookies(request, supabaseResponse)
-				return applySecurityHeaders(supabaseResponse)
-			}
-			return redirectWithCookies('/admin/login', true)
-		}
-
-		const { data: factorsData, error: factorsError } = await supabase.auth.mfa.listFactors()
-		const hasVerifiedTotp = !factorsError && Boolean(factorsData?.totp?.some((f) => f.status === 'verified'))
-		if (!hasVerifiedTotp) {
-			await supabase.auth.signOut({ scope: 'local' }).catch(() => {})
-			if (isLoginPage) {
-				clearAdminAuthCookies(request, supabaseResponse)
-				return applySecurityHeaders(supabaseResponse)
-			}
-			return redirectWithCookies('/admin/login', true)
-		}
-
-		const { data: aalData } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
-		const isAal2 = claims.aal === 'aal2' && aalData?.currentLevel === 'aal2'
+		const isAal2 = claims.aal === 'aal2'
 
 		if (isLoginPage) {
 			return redirectWithCookies(isAal2 ? '/admin' : '/admin/verify')
 		}
-
 		if (isVerifyPage) {
-			if (isAal2) {
-				return redirectWithCookies('/admin')
-			}
-			return applySecurityHeaders(supabaseResponse)
+			return isAal2 ? redirectWithCookies('/admin') : applySecurityHeaders(supabaseResponse)
 		}
-
 		if (!isAal2) {
 			return redirectWithCookies('/admin/verify')
 		}
 
 		return applySecurityHeaders(supabaseResponse)
 	} catch {
-		if (isLoginPage) {
-			return applySecurityHeaders(supabaseResponse)
-		}
+		if (isLoginPage) return applySecurityHeaders(supabaseResponse)
 		return redirectWithCookies('/admin/login', true)
 	}
 }

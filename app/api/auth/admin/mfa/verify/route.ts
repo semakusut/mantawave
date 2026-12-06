@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
 		)
 	}
 
-	let body: { code?: unknown }
+	let body: { code?: unknown; factorId?: unknown }
 	try {
 		body = await request.json()
 	} catch {
@@ -37,6 +37,7 @@ export async function POST(request: NextRequest) {
 
 	// OTP wajib string 6 digit tanpa konversi number agar leading zero tetap aman
 	const code = typeof body.code === 'string' ? body.code.trim() : ''
+	const requestedFactorId = typeof body.factorId === 'string' ? body.factorId.trim() : ''
 	if (!OTP_PATTERN.test(code)) {
 		return applyAdminNoStoreHeaders(
 			NextResponse.json({ error: 'Kode OTP harus berupa 6 digit angka.' }, { status: 400 })
@@ -63,8 +64,21 @@ export async function POST(request: NextRequest) {
 			return applyAdminNoStoreHeaders(res)
 		}
 
-		// Pilih factorId verified dari daftar server, jangan percaya factorId dari client
-		const factorId = identity.verifiedTotpFactorIds[0]
+		// Pilih factorId dari daftar server: verified factor untuk login normal, atau unverified factor saat klaim pertama
+		let factorId = ''
+		if (identity.needsMfaEnrollment) {
+			factorId =
+				requestedFactorId && identity.unverifiedTotpFactorIds.includes(requestedFactorId)
+					? requestedFactorId
+					: identity.unverifiedTotpFactorIds[0] || ''
+			if (!factorId) {
+				return applyAdminNoStoreHeaders(
+					NextResponse.json({ error: 'QR Google Authenticator kedaluwarsa. Muat ulang halaman untuk mencoba lagi.' }, { status: 400 })
+				)
+			}
+		} else {
+			factorId = identity.verifiedTotpFactorIds[0]
+		}
 		const { data: challengeData, error: challengeError } = await supabase.auth.mfa.challenge({ factorId })
 		if (challengeError || !challengeData?.id) {
 			const rateLimited = Boolean(challengeError && (challengeError.status === 429 || /rate limit|too many/i.test(challengeError.message)))
@@ -129,7 +143,15 @@ export async function POST(request: NextRequest) {
 			)
 		}
 
-		adminAuditLog('admin_mfa_aal2_success', {
+		// Kunci satu arah allow_mfa_setup = false setelah admin baru selesai klaim QR pertama kali
+		if (identity.needsMfaEnrollment) {
+			await supabase
+				.from('admin_access')
+				.update({ allow_mfa_setup: false })
+				.eq('user_id', identity.user.id)
+		}
+
+		adminAuditLog(identity.needsMfaEnrollment ? 'admin_mfa_claim_aal2_success' : 'admin_mfa_aal2_success', {
 			requestId,
 			userId: identity.user.id,
 			outcome: 'success',

@@ -100,13 +100,17 @@ export async function POST(request: NextRequest) {
 			return applyAdminNoStoreHeaders(res)
 		}
 
-		const { data: membership, error: memberError } = await supabase
-			.from('admin_access')
-			.select('active')
-			.eq('user_id', verifiedUserId)
-			.maybeSingle()
+		// Cek allowlist aktif dan faktor TOTP secara paralel agar login lebih responsif
+		const [memberRes, factorsRes] = await Promise.all([
+			supabase
+				.from('admin_access')
+				.select('active, allow_mfa_setup')
+				.eq('user_id', verifiedUserId)
+				.maybeSingle(),
+			supabase.auth.mfa.listFactors(),
+		])
 
-		if (memberError || !membership?.active) {
+		if (memberRes.error || !memberRes.data?.active) {
 			await supabase.auth.signOut({ scope: 'local' }).catch(() => {})
 			adminAuditLog('admin_login_non_admin_denied', {
 				requestId,
@@ -120,10 +124,10 @@ export async function POST(request: NextRequest) {
 			return applyAdminNoStoreHeaders(res)
 		}
 
-		const { data: factorsData, error: factorsError } = await supabase.auth.mfa.listFactors()
-		const verifiedTotp = (factorsData?.totp ?? []).filter((f) => f.status === 'verified')
+		const verifiedTotp = (factorsRes.data?.totp ?? []).filter((f) => f.status === 'verified')
+		const allowOneTimeSetup = Boolean(memberRes.data.allow_mfa_setup)
 
-		if (factorsError || verifiedTotp.length === 0) {
+		if (factorsRes.error || (verifiedTotp.length === 0 && !allowOneTimeSetup)) {
 			await supabase.auth.signOut({ scope: 'local' }).catch(() => {})
 			adminAuditLog('admin_login_mfa_missing', {
 				requestId,
@@ -143,6 +147,7 @@ export async function POST(request: NextRequest) {
 			requestId,
 			userId: verifiedUserId,
 			outcome: 'success',
+			reason: verifiedTotp.length === 0 ? 'NEEDS_MFA_CLAIM' : undefined,
 		})
 
 		const nextCsrf = generateCsrfToken()

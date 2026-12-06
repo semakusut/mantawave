@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { FormEvent, useState } from 'react'
+import { FormEvent, useEffect, useState } from 'react'
 import { adminFetch, resetCsrfToken } from '@/utils/adminFetch'
 
 export default function AdminLoginPage() {
@@ -9,6 +9,16 @@ export default function AdminLoginPage() {
 	const [showPassword, setShowPassword] = useState(false)
 	const [loading, setLoading] = useState(false)
 	const [error, setError] = useState('')
+
+	// Pre-warm token CSRF saat halaman dibuka agar klik Masuk langsung 1 request POST tanpa antre CSRF
+	useEffect(() => {
+		fetch('/api/auth/admin/csrf', { cache: 'no-store', credentials: 'same-origin' })
+			.then((r) => (r.ok ? r.json() : null))
+			.then((j) => {
+				if (j?.csrfToken) resetCsrfToken(String(j.csrfToken))
+			})
+			.catch(() => {})
+	}, [])
 
 	const handleSubmit = async (e: FormEvent) => {
 		e.preventDefault()

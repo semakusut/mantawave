@@ -1,4 +1,5 @@
 import 'server-only'
+import { cache } from 'react'
 import type { SupabaseClient, User } from '@supabase/supabase-js'
 import { createAdminServerClient } from '@/lib/supabase/admin-server'
 
@@ -16,6 +17,9 @@ export type ActiveAdminIdentitySuccess = {
 	claims: Record<string, unknown> & { sub: string; aal?: string }
 	aal: 'aal1' | 'aal2'
 	verifiedTotpFactorIds: string[]
+	unverifiedTotpFactorIds: string[]
+	needsMfaEnrollment: boolean
+	allowMfaSetup: boolean
 	supabase: SupabaseClient
 }
 
@@ -28,13 +32,11 @@ export type AdminGuardResult =
 	  }
 	| AdminIdentityFailure
 
-// Verifikasi identitas + allowlist aktif admin (mengizinkan AAL1 hanya untuk flow MFA verify)
-export async function requireActiveAdminIdentity(
-	clientOverride?: SupabaseClient
+async function resolveActiveAdminIdentity(
+	supabase: SupabaseClient
 ): Promise<ActiveAdminIdentitySuccess | AdminIdentityFailure> {
-	const supabase = clientOverride ?? createAdminServerClient()
-
 	try {
+		// Verifikasi signature/issuer/expiry JWT secara lokal via WebCrypto JWKS
 		const { data: claimsData, error: claimsError } = await supabase.auth.getClaims()
 		const claims = claimsData?.claims as (Record<string, unknown> & { sub?: string; aal?: string }) | undefined
 
@@ -48,9 +50,15 @@ export async function requireActiveAdminIdentity(
 			}
 		}
 
-		// Pastikan record user & session aktif belum dihapus/dicabut pada Auth server
-		const { data: userData, error: userError } = await supabase.auth.getUser()
-		if (userError || !userData?.user || userData.user.id !== claims.sub) {
+		// Jalankan semua pengecekan server-side secara paralel untuk memangkas latency 4x
+		const [userRes, membershipRes, factorsRes, aalRes] = await Promise.all([
+			supabase.auth.getUser(),
+			supabase.from('admin_access').select('active, allow_mfa_setup').eq('user_id', claims.sub).maybeSingle(),
+			supabase.auth.mfa.listFactors(),
+			supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
+		])
+
+		if (userRes.error || !userRes.data?.user || userRes.data.user.id !== claims.sub) {
 			return {
 				ok: false,
 				status: 401,
@@ -60,13 +68,7 @@ export async function requireActiveAdminIdentity(
 			}
 		}
 
-		const { data: membership, error: membershipError } = await supabase
-			.from('admin_access')
-			.select('active')
-			.eq('user_id', userData.user.id)
-			.maybeSingle()
-
-		if (membershipError) {
+		if (membershipRes.error) {
 			return {
 				ok: false,
 				status: 403,
@@ -76,7 +78,7 @@ export async function requireActiveAdminIdentity(
 			}
 		}
 
-		if (!membership?.active) {
+		if (!membershipRes.data?.active) {
 			return {
 				ok: false,
 				status: 403,
@@ -86,8 +88,7 @@ export async function requireActiveAdminIdentity(
 			}
 		}
 
-		const { data: factorsData, error: factorsError } = await supabase.auth.mfa.listFactors()
-		if (factorsError) {
+		if (factorsRes.error || aalRes.error) {
 			return {
 				ok: false,
 				status: 403,
@@ -97,11 +98,12 @@ export async function requireActiveAdminIdentity(
 			}
 		}
 
-		const verifiedTotpFactorIds = (factorsData?.totp ?? [])
-			.filter((factor) => factor.status === 'verified')
-			.map((factor) => factor.id)
+		const allTotp = factorsRes.data?.all?.filter((f) => f.factor_type === 'totp') ?? factorsRes.data?.totp ?? []
+		const verifiedTotpFactorIds = allTotp.filter((f) => f.status === 'verified').map((f) => f.id)
+		const unverifiedTotpFactorIds = allTotp.filter((f) => f.status === 'unverified').map((f) => f.id)
+		const allowMfaSetup = Boolean(membershipRes.data.allow_mfa_setup)
 
-		if (verifiedTotpFactorIds.length === 0) {
+		if (verifiedTotpFactorIds.length === 0 && !allowMfaSetup) {
 			return {
 				ok: false,
 				status: 403,
@@ -111,25 +113,18 @@ export async function requireActiveAdminIdentity(
 			}
 		}
 
-		const { data: aalData, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
-		if (aalError) {
-			return {
-				ok: false,
-				status: 403,
-				code: 'AUTH_ERROR',
-				message: 'Gagal memeriksa tingkat jaminan autentikasi.',
-				supabase,
-			}
-		}
-
-		const isAal2 = claims.aal === 'aal2' && aalData?.currentLevel === 'aal2'
+		const needsMfaEnrollment = verifiedTotpFactorIds.length === 0 && allowMfaSetup
+		const isAal2 = !needsMfaEnrollment && claims.aal === 'aal2' && aalRes.data?.currentLevel === 'aal2'
 
 		return {
 			ok: true,
-			user: userData.user,
+			user: userRes.data.user,
 			claims: { ...claims, sub: claims.sub, aal: typeof claims.aal === 'string' ? claims.aal : undefined },
 			aal: isAal2 ? 'aal2' : 'aal1',
 			verifiedTotpFactorIds,
+			unverifiedTotpFactorIds,
+			needsMfaEnrollment,
+			allowMfaSetup,
 			supabase,
 		}
 	} catch {
@@ -143,11 +138,29 @@ export async function requireActiveAdminIdentity(
 	}
 }
 
-// Guard penuh untuk halaman/API privat admin: wajib aktif + TOTP terpasang + klaim AAL2 sah
+// Memoize hanya dalam satu request RSC agar layout.tsx dan page.tsx tidak mengulang query identik
+const cachedServerIdentity = cache(() => resolveActiveAdminIdentity(createAdminServerClient()))
+
+export async function requireActiveAdminIdentity(
+	clientOverride?: SupabaseClient
+): Promise<ActiveAdminIdentitySuccess | AdminIdentityFailure> {
+	if (clientOverride) return resolveActiveAdminIdentity(clientOverride)
+	return cachedServerIdentity()
+}
+
+// Guard penuh halaman/API privat admin: wajib aktif + TOTP terverifikasi + sesi AAL2 sah
 export async function requireAdmin(clientOverride?: SupabaseClient): Promise<AdminGuardResult> {
 	const identity = await requireActiveAdminIdentity(clientOverride)
-	if (!identity.ok) {
-		return identity
+	if (!identity.ok) return identity
+
+	if (identity.needsMfaEnrollment || identity.verifiedTotpFactorIds.length === 0) {
+		return {
+			ok: false,
+			status: 403,
+			code: 'MFA_REQUIRED',
+			message: 'Aktivasi Google Authenticator diperlukan.',
+			supabase: identity.supabase,
+		}
 	}
 
 	if (identity.aal !== 'aal2' || identity.claims.aal !== 'aal2') {
